@@ -1,0 +1,552 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>The Listening Desk — Olist Post-Delivery Care Check-In (Final)</title>
+<style>
+  :root {
+    --bg: #f6f8fb;
+    --surface: #ffffff;
+    --surface-alt: #f0f4f9;
+    --ink: #102033;
+    --muted: #52647a;
+    --line: #dce4ee;
+    --navy: #14365d;
+    --teal: #0e7c7b;
+    --teal-soft: #e6f4f3;
+    --amber: #b45309;
+    --amber-soft: #fef3c7;
+    --red: #b91c1c;
+    --red-soft: #fee2e2;
+    --green: #15803d;
+    --green-soft: #dcfce7;
+    --radius: 12px;
+    --shadow: 0 4px 18px rgba(16, 32, 51, 0.06);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Arial, sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    line-height: 1.55;
+    font-size: 15px;
+  }
+  header {
+    background: linear-gradient(135deg, #0f2947 0%, #16426e 60%, #0e7c7b 100%);
+    color: #fff;
+    padding: 36px 20px 28px;
+    border-bottom: 4px solid #0b5d5c;
+  }
+  .container { max-width: 1080px; margin: 0 auto; padding: 0 18px; }
+  .badge-row { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+  .badge {
+    font-size: 12px; font-weight: 600; letter-spacing: 0.3px;
+    padding: 4px 10px; border-radius: 999px;
+    background: rgba(255,255,255,0.14); color: #f0f7ff;
+  }
+  h1 { font-size: 28px; font-weight: 800; line-height: 1.2; margin-bottom: 8px; }
+  .subtitle { font-size: 15px; color: #d5e4f5; max-width: 780px; }
+
+  nav.top-nav {
+    position: sticky; top: 0; z-index: 50;
+    background: rgba(255,255,255,0.96);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--line);
+  }
+  nav.top-nav .nav-inner {
+    max-width: 1080px; margin: 0 auto; padding: 10px 18px;
+    display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between;
+  }
+  .nav-links { display: flex; flex-wrap: wrap; gap: 6px; }
+  .nav-links a {
+    text-decoration: none; color: var(--navy); font-weight: 600; font-size: 13px;
+    padding: 6px 11px; border-radius: 8px; transition: background 0.15s;
+  }
+  .nav-links a:hover { background: var(--surface-alt); }
+  .lang-toggle {
+    display: inline-flex; border: 1px solid var(--line); border-radius: 8px; overflow: hidden;
+  }
+  .lang-btn {
+    border: none; background: var(--surface); color: var(--muted);
+    padding: 5px 11px; font-size: 12px; font-weight: 700; cursor: pointer;
+  }
+  .lang-btn.active { background: var(--navy); color: #fff; }
+
+  main { padding: 26px 0 60px; }
+  section { margin-bottom: 28px; }
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 22px 24px;
+    box-shadow: var(--shadow);
+  }
+  h2 {
+    font-size: 19px; font-weight: 800; color: var(--navy);
+    margin-bottom: 12px; display: flex; align-items: center; gap: 8px;
+  }
+  h3 { font-size: 15px; font-weight: 700; color: var(--navy); margin-bottom: 8px; }
+  p { margin-bottom: 10px; }
+  p:last-child { margin-bottom: 0; }
+
+  .caveat-box {
+    background: var(--amber-soft);
+    border-left: 5px solid var(--amber);
+    border-radius: 10px;
+    padding: 16px 20px;
+    color: #451a03;
+  }
+  .caveat-box strong { color: #78350f; }
+
+  .verdict-banner {
+    background: var(--teal-soft);
+    border: 1px solid #99d5d4;
+    border-left: 6px solid var(--teal);
+    border-radius: 10px;
+    padding: 16px 20px;
+    margin-bottom: 18px;
+  }
+  .verdict-title {
+    font-size: 13px; font-weight: 800; text-transform: uppercase;
+    letter-spacing: 0.6px; color: var(--teal); margin-bottom: 4px;
+  }
+  .verdict-text { font-size: 16px; font-weight: 700; color: var(--ink); }
+
+  .kpi-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 14px; margin: 16px 0 4px;
+  }
+  .kpi {
+    background: var(--surface-alt); border: 1px solid var(--line);
+    border-radius: 10px; padding: 14px 16px;
+  }
+  .kpi.highlight { background: #eef9f8; border-color: #8fd3d1; }
+  .kpi-label { font-size: 12px; font-weight: 700; color: var(--muted); text-transform: uppercase; }
+  .kpi-val { font-size: 24px; font-weight: 800; color: var(--navy); margin: 4px 0 2px; }
+  .kpi.highlight .kpi-val { color: var(--teal); }
+  .kpi-sub { font-size: 12px; color: var(--muted); }
+
+  .table-wrap { overflow-x: auto; margin-top: 10px; }
+  table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+  th, td { padding: 10px 12px; border-bottom: 1px solid var(--line); text-align: left; }
+  th { background: var(--surface-alt); color: var(--navy); font-weight: 700; white-space: nowrap; }
+  tr.row-win { background: #eef9f8; font-weight: 600; }
+  .pill {
+    display: inline-block; padding: 2px 8px; border-radius: 999px;
+    font-size: 11.5px; font-weight: 700; white-space: nowrap;
+  }
+  .pill-win { background: var(--green-soft); color: var(--green); }
+  .pill-no { background: var(--red-soft); color: var(--red); }
+  .pill-warn { background: var(--amber-soft); color: var(--amber); }
+  .pill-neutral { background: #e2e8f0; color: #334155; }
+
+  .two-col { display: grid; grid-template-columns: repeat(auto-fit, minmax(310px, 1fr)); gap: 16px; }
+  .bar-row { margin-bottom: 10px; }
+  .bar-head { display: flex; justify-content: space-between; font-size: 13px; font-weight: 600; margin-bottom: 4px; }
+  .bar-track { height: 10px; background: #e5ecf4; border-radius: 999px; overflow: hidden; }
+  .bar-fill { height: 100%; background: var(--navy); border-radius: 999px; }
+  .bar-fill.teal { background: var(--teal); }
+  .bar-fill.amber { background: #d97706; }
+
+  .sim-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: 14px; background: var(--surface-alt); padding: 16px; border-radius: 10px;
+    border: 1px solid var(--line); margin-bottom: 16px;
+  }
+  .sim-control label { display: flex; justify-content: space-between; font-size: 13px; font-weight: 700; color: var(--navy); margin-bottom: 6px; }
+  .sim-control input[type="range"] { width: 100%; accent-color: var(--teal); cursor: pointer; }
+  .sim-out {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(175px, 1fr)); gap: 12px;
+  }
+
+  .monday-list { display: grid; gap: 10px; }
+  .monday-item {
+    border: 1px solid var(--line); border-radius: 9px; padding: 12px 14px;
+    background: #fcfdff;
+  }
+  .monday-q { font-weight: 800; color: var(--navy); font-size: 13.5px; margin-bottom: 3px; }
+  .monday-a { font-size: 13.5px; color: var(--ink); }
+
+  .copy-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 14px; margin-top: 10px; }
+  .copy-card { border: 1px solid var(--line); border-radius: 10px; padding: 14px; }
+  .copy-card.rejected { background: #fff8f8; border-color: #fecaca; }
+  .copy-card.approved { background: #f8fcfb; border-color: #bce3df; }
+  .quote { font-style: italic; color: #334155; font-size: 13px; margin: 8px 0; padding-left: 10px; border-left: 3px solid #cbd5e1; }
+
+  footer {
+    text-align: center; color: var(--muted); font-size: 12.5px;
+    padding: 20px; border-top: 1px solid var(--line); background: var(--surface);
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="container">
+    <div class="badge-row">
+      <span class="badge">Olist Listening Desk · Final Deliverable</span>
+      <span class="badge">São Paulo Delivered Orders (N = 22,773)</span>
+      <span class="badge">Cutoff: 28 Feb 2018</span>
+    </div>
+    <h1 data-en="Post-Delivery Care Check-In (D3): Executive Decision Brief"
+        data-ru="Заботливое сообщение после доставки (D3): Итоговый проект">
+      Post-Delivery Care Check-In (D3): Executive Decision Brief
+    </h1>
+    <p class="subtitle"
+       data-en="Targeting the top 10% risk-scored São Paulo deliveries 48 hours post-delivery inside a 50/50 randomized holdout with a frozen Day-42 kill criterion."
+       data-ru="Точечный контакт с топ-10% рискованных заказов в Сан-Паулу через 48 часов после доставки внутри честного теста 50/50 с правилом остановки на 42-й день.">
+      Targeting the top 10% risk-scored São Paulo deliveries 48 hours post-delivery inside a 50/50 randomized holdout with a frozen Day-42 kill criterion.
+    </p>
+  </div>
+</header>
+
+<nav class="top-nav">
+  <div class="nav-inner">
+    <div class="nav-links">
+      <a href="#caveats" data-en="1. Caveats" data-ru="1. Ограничения">1. Caveats</a>
+      <a href="#decision" data-en="2. Core Decision" data-ru="2. Решение D3">2. Core Decision</a>
+      <a href="#diagnostics" data-en="3. Text & Fairness" data-ru="3. Отзывы и Fairness">3. Text & Fairness</a>
+      <a href="#simulator" data-en="4. Shock Simulator" data-ru="4. Калькулятор шока">4. Shock Simulator</a>
+      <a href="#monday" data-en="5. Monday Test & Kill" data-ru="5. Monday Test и стоп">5. Monday Test & Kill</a>
+    </div>
+    <div class="lang-toggle" aria-label="Language switch">
+      <button class="lang-btn active" id="btn-en" onclick="setLang('en')">EN (Memo)</button>
+      <button class="lang-btn" id="btn-ru" onclick="setLang('ru')">RU (Защита)</button>
+    </div>
+  </div>
+</nav>
+
+<main class="container">
+
+  <!-- 1. LIMITS & CAVEATS FIRST -->
+  <section id="caveats">
+    <div class="caveat-box">
+      <strong data-en="1. LIMITS & CAVEATS FIRST (READ BEFORE ACTING):"
+              data-ru="1. ОГРАНИЧЕНИЯ И ДОПУЩЕНИЯ (ПРОЧИТАТЬ ПЕРЕД ДЕЙСТВИЕМ):">
+        1. LIMITS & CAVEATS FIRST (READ BEFORE ACTING):
+      </strong>
+      <span data-en=" This dataset is observational; no outreach messages were actually sent. Validation precision (21.39%) and net value (+R$213 on 187 contacts) depend on an assumed 20% intervention effect share (e = 0.20) and R$50 saved-buyer value (m = R$50), which remain unproven until tested in a 50/50 randomized holdout. Scope is restricted to São Paulo delivered orders (N = 22,773; 17,166 Train < 2018-01-01; 5,607 Validation Jan–Feb 2018; 1,874 D3 eligible with reviews >= 2 days post-delivery); 857 undelivered orders are excluded, and orders < R$150 receive lower contact rates (8.85% vs. 14.21% for R$150+) unless stratified floors are enforced."
+            data-ru=" Данные исторические (наблюдательные) — сообщения в реальности ещё не отправлялись. Точность на валидации (21,39%) и ожидаемая чистая прибыль (+R$213 на 187 контактах) зависят от допущений: доля эффекта e = 20% и ценность спасённого клиента m = R$50, что требует проверки в живом тесте 50/50. Срез ограничен доставленными заказами Сан-Паулу (N = 22 773; 1 874 в проверке D3 с отзывами >= 2 дней после доставки); 857 недоставленных заказов исключены, а заказы дешевле R$150 получают меньше контактов (8,85% против 14,21% для R$150+), если не ввести квоты по цене.">
+        This dataset is observational; no outreach messages were actually sent. Validation precision (21.39%) and net value (+R$213 on 187 contacts) depend on an assumed 20% intervention effect share (e = 0.20) and R$50 saved-buyer value (m = R$50), which remain unproven until tested in a 50/50 randomized holdout. Scope is restricted to São Paulo delivered orders (N = 22,773; 17,166 Train < 2018-01-01; 5,607 Validation Jan–Feb 2018; 1,874 D3 eligible with reviews >= 2 days post-delivery); 857 undelivered orders are excluded, and orders < R$150 receive lower contact rates (8.85% vs. 14.21% for R$150+) unless stratified floors are enforced.
+      </span>
+    </div>
+  </section>
+
+  <!-- 2. DECISION SENTENCE & STRATEGY COMPARISON -->
+  <section id="decision" class="card">
+    <h2 data-en="2. Decision Sentence & Strategy Comparison (10% Capacity Cap)"
+        data-ru="2. Управленческое решение и сравнение стратегий (лимит 10%)">
+      2. Decision Sentence & Strategy Comparison (10% Capacity Cap)
+    </h2>
+
+    <div class="verdict-banner">
+      <div class="verdict-title" data-en="Recommended Verdict (U1)" data-ru="Итоговый вердикт (U1)">Recommended Verdict (U1)</div>
+      <div class="verdict-text"
+           data-en="Every day at 10:00 BRT, score SP orders delivered 48h ago and PILOT D3 Care Check-In on the top 10% risk queue (187 contacts, p >= 13.3%, cost R$1.00/contact) inside a 50/50 RCT holdout. Hold D1 win-back (-R$156) and keep D2 late warnings internal (311/333 false alerts)."
+           data-ru="Каждый день в 10:00 BRT отбираем топ-10% рискованных заказов Сан-Паулу (через 48 ч после доставки, 187 контактов, p >= 13,3%, цена R$1,00) и запускаем ПИЛОТ D3 внутри теста 50/50. D1 отклоняем (-R$156), D2 оставляем только для внутренних проверок склада (311 ложных тревог из 333).">
+        Every day at 10:00 BRT, score SP orders delivered 48h ago and PILOT D3 Care Check-In on the top 10% risk queue (187 contacts, p >= 13.3%, cost R$1.00/contact) inside a 50/50 RCT holdout. Hold D1 win-back (-R$156) and keep D2 late warnings internal (311/333 false alerts).
+      </div>
+    </div>
+
+    <div class="kpi-grid">
+      <div class="kpi highlight">
+        <div class="kpi-label" data-en="D3 Model Precision" data-ru="Точность модели D3">D3 Model Precision</div>
+        <div class="kpi-val">21.39%</div>
+        <div class="kpi-sub" data-en="40 / 187 hits (vs. 10.0% break-even p*)" data-ru="40 из 187 (порог безубыточности 10,0%)">40 / 187 hits (vs. 10.0% break-even p*)</div>
+      </div>
+      <div class="kpi highlight">
+        <div class="kpi-label" data-en="Expected Net Value" data-ru="Ожидаемая чистая прибыль">Expected Net Value</div>
+        <div class="kpi-val">+R$213</div>
+        <div class="kpi-sub" data-en="+R$1,139 / 1,000 contacts (vs. -R$124 Everyone)" data-ru="+R$1 139 на 1 000 контактов (против -R$124 всем)">+R$1,139 / 1,000 contacts (vs. -R$124 Everyone)</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-label" data-en="Lift vs. Delay Rule" data-ru="Выигрыш к простому правилу">Lift vs. Delay Rule</div>
+        <div class="kpi-val">1.90x</div>
+        <div class="kpi-sub" data-en="40 TP vs. 21 TP at equal 187 budget" data-ru="40 поймано против 21 при бюджете 187">40 TP vs. 21 TP at equal 187 budget</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-label" data-en="Gate 1 Hard Stop" data-ru="Стоп-критерий (Kill)">Gate 1 Hard Stop</div>
+        <div class="kpi-val">Day 42</div>
+        <div class="kpi-sub" data-en="n = 200 treated; stop if < 2.0 pp or > R$2.14" data-ru="n = 200; стоп если < 2,0 п.п. или > R$2,14">n = 200 treated; stop if < 2.0 pp or > R$2.14</div>
+      </div>
+    </div>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th data-en="Strategy (10% Cap)" data-ru="Стратегия (лимит 10%)">Strategy (10% Cap)</th>
+            <th data-en="Contacts" data-ru="Контакты">Contacts</th>
+            <th data-en="Hits (TP)" data-ru="Попадания (TP)">Hits (TP)</th>
+            <th data-en="Precision (95% CI)" data-ru="Точность (95% CI)">Precision (95% CI)</th>
+            <th data-en="Break-Even p*" data-ru="Порог p*">Break-Even p*</th>
+            <th data-en="Expected Net" data-ru="Чистая прибыль">Expected Net</th>
+            <th data-en="Net / 1,000" data-ru="На 1 000 конт.">Net / 1,000</th>
+            <th data-en="Call" data-ru="Статус">Call</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>D1 Win-Back · Logistic Model</td>
+            <td>472</td>
+            <td>8</td>
+            <td>1.69% (0.86–3.31%)</td>
+            <td>5.0%</td>
+            <td>-R$156.00</td>
+            <td>-R$330.51</td>
+            <td><span class="pill pill-no">Hold</span></td>
+          </tr>
+          <tr>
+            <td>D2 Late Warning · Logistic Model</td>
+            <td>333</td>
+            <td>22</td>
+            <td>6.61% (4.40–9.79%)</td>
+            <td>5.0%</td>
+            <td>+R$53.50</td>
+            <td>+R$160.66</td>
+            <td><span class="pill pill-warn">Internal Only</span></td>
+          </tr>
+          <tr>
+            <td>D3 Care Check-In · Delay Rule</td>
+            <td>187</td>
+            <td>21</td>
+            <td>11.23% (7.46–16.56%)</td>
+            <td>10.0%</td>
+            <td>+R$23.00</td>
+            <td>+R$122.99</td>
+            <td><span class="pill pill-neutral">Benchmark</span></td>
+          </tr>
+          <tr class="row-win">
+            <td>D3 Care Check-In · Logistic Model</td>
+            <td>187</td>
+            <td>40</td>
+            <td>21.39% (16.12–27.81%)</td>
+            <td>10.0%</td>
+            <td>+R$213.00</td>
+            <td>+R$1,139.04</td>
+            <td><span class="pill pill-win">PILOT (50/50 RCT)</span></td>
+          </tr>
+          <tr>
+            <td>D3 Care Check-In · Everyone</td>
+            <td>1,874</td>
+            <td>175</td>
+            <td>9.34% (8.10–10.74%)</td>
+            <td>10.0%</td>
+            <td>-R$124.00</td>
+            <td>-R$66.17</td>
+            <td><span class="pill pill-no">Reject (Loss)</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- 3. SUPPORTING DIAGNOSTICS (M4-M6, M8) -->
+  <section id="diagnostics" class="two-col">
+    <div class="card">
+      <h2 data-en="3A. NLP Review Triage & Themes (M4)" data-ru="3A. Классификация 100 отзывов и темы (M4)">3A. NLP Review Triage & Themes (M4)</h2>
+      <p data-en="Stratified 70/30 split (seed=307) on 100 annotated Portuguese reviews (65 positive, 23 negative, 12 mixed/neutral):"
+         data-ru="Стратифицированное разбиение 70/30 (seed=307) на 100 размеченных отзывах (65 позитивных, 23 негативных, 12 смешанных):">
+        Stratified 70/30 split (seed=307) on 100 annotated Portuguese reviews (65 positive, 23 negative, 12 mixed/neutral):
+      </p>
+      <div class="bar-row">
+        <div class="bar-head"><span>LSA (SVD-25) + Logistic Regression</span><span>0.8791 macro-F1</span></div>
+        <div class="bar-track"><div class="bar-fill teal" style="width:87.91%"></div></div>
+      </div>
+      <div class="bar-row">
+        <div class="bar-head"><span>TF-IDF (1–2 ngrams) + Logistic Regression</span><span>0.8079 macro-F1</span></div>
+        <div class="bar-track"><div class="bar-fill" style="width:80.79%"></div></div>
+      </div>
+      <div class="bar-row">
+        <div class="bar-head"><span>Portuguese Polarity Lexicon</span><span>0.6308 macro-F1</span></div>
+        <div class="bar-track"><div class="bar-fill amber" style="width:63.08%"></div></div>
+      </div>
+      <div class="bar-row">
+        <div class="bar-head"><span>Majority Baseline</span><span>0.2585 macro-F1</span></div>
+        <div class="bar-track"><div class="bar-fill" style="width:25.85%; background:#94a3b8"></div></div>
+      </div>
+      <p style="margin-top:12px;"
+         data-en="Complaint themes: Product fit & condition (44%) and Delivery & packaging (37%) account for 81% of issues (plus 13% General, 6% Service)—explaining why multi-feature scoring doubles delay-only recall (22.86% vs. 11.23%)."
+         data-ru="Темы жалоб: качество/соответствие товара (44%) и доставка/упаковка (37%) дают 81% всех проблем (ещё 13% общие, 6% сервис) — поэтому учет только опозданий упускает половину проблем.">
+        Complaint themes: Product fit & condition (44%) and Delivery & packaging (37%) account for 81% of issues (plus 13% General, 6% Service)—explaining why multi-feature scoring doubles delay-only recall (22.86% vs. 11.23%).
+      </p>
+    </div>
+
+    <div class="card">
+      <h2 data-en="3B. Fairness, Recommender & Governance (M5–M8)" data-ru="3B. Fairness, рекомендации и законы (M5–M8)">3B. Fairness, Recommender & Governance (M5–M8)</h2>
+      <p><strong data-en="Fairness Guardrail (1.61x Gap):" data-ru="Проверка справедливости (перекос 1,61x):">Fairness Guardrail (1.61x Gap):</strong>
+        <span data-en="Unconstrained top-10% selection contacts 14.21% of BRL 150+ orders (56/394; FNR 66.67%) vs. 8.85% of < BRL 150 orders (131/1,480; FNR 81.82%). Pilot operations enforce stratified spend-tier floors."
+              data-ru="Без квот модель выбирает 14,21% дорогих заказов от R$150 (56/394; FNR 66,67%) против 8,85% недорогих < R$150 (131/1 480; FNR 81,82%). В пилоте вводятся квоты по цене.">
+          Unconstrained top-10% selection contacts 14.21% of BRL 150+ orders (56/394; FNR 66.67%) vs. 8.85% of &lt; BRL 150 orders (131/1,480; FNR 81.82%). Pilot operations enforce stratified spend-tier floors.
+        </span>
+      </p>
+      <p><strong data-en="Recommender Check (206 SP Repeat Transitions):" data-ru="Рекомендации (206 повторных заказов СП):">Recommender Check (206 SP Repeat Transitions):</strong>
+        <span data-en="Popularity@3 achieves 33.98% HR@3 (70/206) vs. Co-purchase@3 at 17.96% (37/206) because 97.1% of buyers order once—confirming retention care beats cross-sell."
+              data-ru="Popularity@3 даёт 33,98% HR@3 (70/206) против 17,96% у Co-purchase@3 (37/206), так как 97,1% покупают один раз — удержание важнее допродаж.">
+          Popularity@3 achieves 33.98% HR@3 (70/206) vs. Co-purchase@3 at 17.96% (37/206) because 97.1% of buyers order once—confirming retention care beats cross-sell.
+        </span>
+      </p>
+      <p><strong data-en="Legal & Copy Controls:" data-ru="Право и контроль сообщений:">Legal & Copy Controls:</strong>
+        <span data-en="Portuguese Variants A & B passed Fact Sheet checks; Variant C was rejected (unbudgeted R$20 coupon, unconditional refund, 5-star coercion). Complies with CC BY-NC-SA 4.0 and Kazakhstan Law No. 94-V (21 May 2013) on Personal Data (Arts. 7, 8, 12, 16, 22, 25) via offline local execution."
+              data-ru="Португальские шаблоны A и B одобрены; Variant C отклонен (выдуманный купон R$20, безусловный возврат, выпрашивание 5 звёзд). Соблюдены лицензия CC BY-NC-SA 4.0 и Закон РК № 94-V от 21.05.2013 о персональных данных (ст. 7, 8, 12, 16, 22, 25) за счёт локального офлайн-расчёта.">
+          Portuguese Variants A &amp; B passed Fact Sheet checks; Variant C was rejected (unbudgeted R$20 coupon, unconditional refund, 5-star coercion). Complies with CC BY-NC-SA 4.0 and Kazakhstan Law No. 94-V (21 May 2013) on Personal Data (Arts. 7, 8, 12, 16, 22, 25) via offline local execution.
+        </span>
+      </p>
+    </div>
+  </section>
+
+  <!-- 4. INTERACTIVE SEALED-SHOCK SIMULATOR -->
+  <section id="simulator" class="card">
+    <h2 data-en="4. Interactive Economics & Sealed-Shock Simulator (M7b)"
+        data-ru="4. Интерактивный калькулятор экономики и Sealed Shock (M7b)">
+      4. Interactive Economics &amp; Sealed-Shock Simulator (M7b)
+    </h2>
+    <p data-en="Adjust assumptions live during defense to verify break-even threshold p* = c / (e × m), expected net value on the 187-contact top-10% queue (40 TP), and decision flip status:"
+       data-ru="Меняйте параметры прямо на защите, чтобы мгновенно пересчитать порог безубыточности p* = c / (e × m), чистую прибыль на очереди из 187 контактов (40 TP) и статус решения:">
+      Adjust assumptions live during defense to verify break-even threshold p* = c / (e × m), expected net value on the 187-contact top-10% queue (40 TP), and decision flip status:
+    </p>
+
+    <div class="sim-grid">
+      <div class="sim-control">
+        <label><span>Contact Cost (c)</span><span id="lbl-c">R$1.00</span></label>
+        <input type="range" id="inp-c" min="0.25" max="3.50" step="0.05" value="1.00" oninput="recalc()" />
+      </div>
+      <div class="sim-control">
+        <label><span>Saved Buyer Value (m)</span><span id="lbl-m">R$50.00</span></label>
+        <input type="range" id="inp-m" min="20" max="100" step="5" value="50" oninput="recalc()" />
+      </div>
+      <div class="sim-control">
+        <label><span>Effect Share (e)</span><span id="lbl-e">20.0%</span></label>
+        <input type="range" id="inp-e" min="0.05" max="0.40" step="0.01" value="0.20" oninput="recalc()" />
+      </div>
+    </div>
+
+    <div class="sim-out">
+      <div class="kpi">
+        <div class="kpi-label">Break-Even p*</div>
+        <div class="kpi-val" id="out-pstar">10.0%</div>
+        <div class="kpi-sub">Model Precision: 21.39%</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-label">Max Contact Cost (c_max)</div>
+        <div class="kpi-val" id="out-cmax">R$2.14</div>
+        <div class="kpi-sub">Min Effect e_min: <span id="out-emin">9.4%</span></div>
+      </div>
+      <div class="kpi highlight" id="box-net">
+        <div class="kpi-label">Expected Net (187 contacts)</div>
+        <div class="kpi-val" id="out-net">+R$213.00</div>
+        <div class="kpi-sub" id="out-net1k">+R$1,139.04 / 1,000</div>
+      </div>
+      <div class="kpi" id="box-status">
+        <div class="kpi-label">Live Policy Call</div>
+        <div class="kpi-val" style="font-size:18px; padding-top:4px;" id="out-call">DEPLOY PILOT</div>
+        <div class="kpi-sub" id="out-reason">Positive margin above p*</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. MONDAY TEST & KILL CRITERION -->
+  <section id="monday" class="card">
+    <h2 data-en="5. Monday Test Operational Protocol & Kill Criterion (U2 / M7a)"
+        data-ru="5. Протокол Monday Test и условия остановки (U2 / M7a)">
+      5. Monday Test Operational Protocol &amp; Kill Criterion (U2 / M7a)
+    </h2>
+
+    <div class="monday-list">
+      <div class="monday-item">
+        <div class="monday-q">1. What Decision Changes</div>
+        <div class="monday-a">Shift from reactive complaint handling to daily proactive 1-to-1 outreach on the top 10% risk-scored SP deliveries (48h post-delivery), while blocking D1 vouchers and noisy D2 alerts (<code>workbook.xlsx: Decision, Threshold</code>).</div>
+      </div>
+      <div class="monday-item">
+        <div class="monday-q">2. Exact Monday Action (10:00 BRT)</div>
+        <div class="monday-a">Score SP orders delivered 48h prior, take top 10% (<code>p &gt;= 13.3%</code>, ~23 orders/week), randomize 50/50 by <code>customer_unique_id</code>, send approved Portuguese Variant A/B to Treatment, and hold Control in usual care (<code>workbook.xlsx: Holdout</code>).</div>
+      </div>
+      <div class="monday-item">
+        <div class="monday-q">3. First Number to Check</div>
+        <div class="monday-a">Top-10% queue precision (must stay above break-even <code>p* = 10.0%</code>; validation benchmark = <code>21.39%</code>, 40/187 hits) and weekly queue volume (~23 orders/week).</div>
+      </div>
+      <div class="monday-item">
+        <div class="monday-q">4. Frozen Gate 1 Stop / Kill Criterion (Day 42)</div>
+        <div class="monday-a"><strong>KILL-01:</strong> Halt immediately at Day 42 (after <code>n = 200</code> treated orders) if 1–2 star reduction vs. control is <code>&lt; 2.0 pp</code> (effect share <code>&lt; 9.4%</code>). <strong>KILL-02:</strong> Halt if actual contact cost exceeds <code>R$2.14</code>. <strong>KILL-03:</strong> Recalibrate if control low-rating rate drops below <code>10.0%</code>.</div>
+      </div>
+      <div class="monday-item">
+        <div class="monday-q">5. Sentence-to-Evidence Map</div>
+        <div class="monday-a">Cohort counts &rarr; <code>Olist_Calculations.xlsx</code> (Profile, Base rates) | Model vs. Rule &rarr; <code>Metrics, rule_ladder.csv</code> | Economics &amp; RCT &rarr; <code>workbook.xlsx</code> (Assumptions, Threshold, Sensitivity, Holdout, Decision) | Text F1 &amp; Quotes &rarr; <code>gold_set.csv, text_metrics.json, themes.md</code> | Fairness &rarr; <code>fairness.csv</code>.</div>
+      </div>
+    </div>
+
+    <div class="copy-grid">
+      <div class="copy-card approved">
+        <span class="pill pill-win">Approved · Variant B (Human)</span>
+        <div class="quote">“Olá! Vimos que seu pedido na Olist foi entregue recentemente. Deu tudo certo com o produto e a entrega? Se precisar de qualquer ajuda, basta responder por aqui.”</div>
+        <div style="font-size:12.5px; color:var(--muted);">Fact-checked against F1–F6; zero unapproved financial promises.</div>
+      </div>
+      <div class="copy-card rejected">
+        <span class="pill pill-no">Rejected · Variant C (Policy Violation)</span>
+        <div class="quote">“...ganhe um cupom de R$20... devolvemos seu dinheiro na hora sem precisar devolver o produto... avalie com 5 estrelas!”</div>
+        <div style="font-size:12.5px; color:#991b1b;">Rejected: violates B1 (unbudgeted R$20 coupon), B2 (unconditional refund), and B3 (5-star rating coercion).</div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  The Listening Desk · Olist São Paulo Study Slice · Reproducible Offline Bundle (No raw Kaggle CSVs committed)
+</footer>
+
+<script>
+function setLang(lang) {
+  document.getElementById('btn-en').classList.toggle('active', lang === 'en');
+  document.getElementById('btn-ru').classList.toggle('active', lang === 'ru');
+  document.querySelectorAll('[data-en]').forEach(el => {
+    el.textContent = el.getAttribute('data-' + lang);
+  });
+}
+
+function recalc() {
+  const c = parseFloat(document.getElementById('inp-c').value);
+  const m = parseFloat(document.getElementById('inp-m').value);
+  const e = parseFloat(document.getElementById('inp-e').value);
+  const contacts = 187;
+  const tp = 40;
+  const prec = tp / contacts;
+
+  document.getElementById('lbl-c').textContent = 'R$' + c.toFixed(2);
+  document.getElementById('lbl-m').textContent = 'R$' + m.toFixed(2);
+  document.getElementById('lbl-e').textContent = (e * 100).toFixed(1) + '%';
+
+  const pStar = c / (e * m);
+  const cMax = prec * e * m;
+  const eMin = c / (prec * m);
+  const net = tp * e * m - contacts * c;
+  const net1k = (net / contacts) * 1000;
+
+  document.getElementById('out-pstar').textContent = (pStar * 100).toFixed(1) + '%';
+  document.getElementById('out-cmax').textContent = 'R$' + cMax.toFixed(2);
+  document.getElementById('out-emin').textContent = (eMin * 100).toFixed(1) + '%';
+  document.getElementById('out-net').textContent = (net >= 0 ? '+R$' : '-R$') + Math.abs(net).toFixed(2);
+  document.getElementById('out-net1k').textContent = (net1k >= 0 ? '+R$' : '-R$') + Math.abs(net1k).toFixed(2) + ' / 1,000';
+
+  const callEl = document.getElementById('out-call');
+  const reasonEl = document.getElementById('out-reason');
+  const boxNet = document.getElementById('box-net');
+
+  if (net > 0 && prec > pStar) {
+    callEl.textContent = 'DEPLOY PILOT';
+    callEl.style.color = '#15803d';
+    reasonEl.textContent = 'Precision (21.4%) > p* (' + (pStar * 100).toFixed(1) + '%)';
+    boxNet.style.background = '#eef9f8';
+  } else {
+    callEl.textContent = 'STOP / FLIP';
+    callEl.style.color = '#b91c1c';
+    reasonEl.textContent = 'Below break-even threshold p*';
+    boxNet.style.background = '#fee2e2';
+  }
+}
+recalc();
+</script>
+</body>
+</html>
